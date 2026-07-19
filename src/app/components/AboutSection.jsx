@@ -31,7 +31,7 @@ export default function AboutSection() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" className="py-28 px-6 relative overflow-hidden">
+    <section id="about" className="py-28 px-6 relative overflow-hidden" aria-labelledby="about-heading">
       {/* Decorative blob */}
       <div
         className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
@@ -159,13 +159,13 @@ export default function AboutSection() {
             transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
             <span className="badge mb-4">About Nexus</span>
-            <h2 className="section-heading mb-6">
+            <h2 id="about-heading" className="section-heading mb-6">
               Built by a team that{" "}
               <span className="gradient-text">actually ships</span>
             </h2>
             <p
               className="text-base leading-relaxed mb-8"
-              style={{ color: "var(--text-muted)" }}
+              style={{ color: "#7777aa", lineHeight: 1.8 }}
             >
               We started Nexus in 2022 because we were frustrated with fragmented tooling.
               Our founding team of engineers and designers from Google, Stripe, and Notion came
@@ -188,8 +188,8 @@ export default function AboutSection() {
                 >
                   <span className="text-2xl mt-0.5">{point.icon}</span>
                   <div>
-                    <p className="font-semibold text-sm mb-0.5">{point.title}</p>
-                    <p className="text-sm" style={{ color: "var(--text-muted)" }}>
+                    <p className="font-semibold text-sm mb-0.5" style={{ color: "#d0d0e8" }}>{point.title}</p>
+                    <p className="text-sm" style={{ color: "#7777aa", lineHeight: 1.7 }}>
                       {point.desc}
                     </p>
                   </div>

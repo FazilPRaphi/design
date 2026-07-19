@@ -10,9 +10,10 @@ const testimonials = [
     author: "Elena Vasquez",
     role: "VP of Engineering",
     company: "Synthwave Labs",
-    emoji: "👩‍💻",
+    initials: "EV",
     rating: 5,
     color: "#7c3aed",
+    bg: "rgba(124, 58, 237, 0.12)",
   },
   {
     quote:
@@ -20,9 +21,10 @@ const testimonials = [
     author: "James Okafor",
     role: "Head of Product",
     company: "Orbital Finance",
-    emoji: "🧑‍💼",
+    initials: "JO",
     rating: 5,
     color: "#06b6d4",
+    bg: "rgba(6, 182, 212, 0.12)",
   },
   {
     quote:
@@ -30,20 +32,21 @@ const testimonials = [
     author: "Mia Chen",
     role: "Lead Product Designer",
     company: "Phantom Studio",
-    emoji: "🧑‍🎨",
+    initials: "MC",
     rating: 5,
     color: "#10b981",
+    bg: "rgba(16, 185, 129, 0.12)",
   },
 ];
 
 function StarRating({ count }) {
   return (
-    <div className="flex gap-1 mb-4">
+    <div className="flex gap-0.5 mb-4">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
-          width="16"
-          height="16"
+          width="15"
+          height="15"
           viewBox="0 0 24 24"
           fill={i < count ? "#f59e0b" : "none"}
           stroke="#f59e0b"
@@ -62,76 +65,106 @@ function StarRating({ count }) {
 
 export default function TestimonialsSection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section id="testimonials" className="py-28 px-6 relative overflow-hidden">
       {/* Background blob */}
       <div
-        className="absolute left-1/2 -translate-x-1/2 top-0 w-[700px] h-[700px] rounded-full pointer-events-none"
+        className="absolute left-1/2 -translate-x-1/2 top-0 pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%)",
+          width: "700px",
+          height: "700px",
+          background: "radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 65%)",
+          borderRadius: "50%",
         }}
       />
 
       <div className="max-w-7xl mx-auto" ref={ref}>
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <span className="badge mb-4">Testimonials</span>
-          <h2 className="section-heading mb-5">
+          <span className="badge mb-5">Testimonials</span>
+          <h2
+            className="font-black mb-5"
+            style={{
+              fontSize: "clamp(1.9rem, 4vw, 3rem)",
+              lineHeight: 1.15,
+              letterSpacing: "-0.03em",
+              color: "#e8e8f5",
+            }}
+          >
             Don't take our word for it
           </h2>
-          <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
+          <p className="text-lg max-w-xl mx-auto" style={{ color: "#7777aa" }}>
             Hear from the teams that run on Nexus every day.
           </p>
         </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {testimonials.map((t, i) => (
             <motion.blockquote
               key={t.author}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 36 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="glass-card p-8 flex flex-col relative overflow-hidden group"
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.55, delay: i * 0.12 }}
+              className="relative overflow-hidden group flex flex-col"
+              style={{
+                borderRadius: "1rem",
+                background: "rgba(18, 19, 31, 0.7)",
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
+                border: "1px solid rgba(255,255,255,0.07)",
+                padding: "2rem",
+                transition: "all 0.3s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.border = `1px solid ${t.color}35`;
+                e.currentTarget.style.boxShadow = `0 0 40px ${t.color}20, 0 20px 60px rgba(0,0,0,0.3)`;
+                e.currentTarget.style.transform = "translateY(-5px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.border = "1px solid rgba(255,255,255,0.07)";
+                e.currentTarget.style.boxShadow = "none";
+                e.currentTarget.style.transform = "translateY(0)";
+              }}
             >
-              {/* Top gradient line */}
+              {/* Gradient top border */}
               <div
-                className="absolute top-0 left-0 right-0 h-0.5"
+                className="absolute top-0 left-0 right-0 h-px"
                 style={{
                   background: `linear-gradient(90deg, transparent, ${t.color}, transparent)`,
                 }}
               />
 
-              {/* Glow on hover */}
+              {/* Hover glow */}
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 style={{
-                  background: `radial-gradient(circle at 50% 0%, ${t.color}10 0%, transparent 60%)`,
+                  background: `radial-gradient(circle at 50% 0%, ${t.color}12 0%, transparent 55%)`,
+                  borderRadius: "1rem",
                 }}
               />
 
-              <div className="relative z-10">
+              <div className="relative z-10 flex flex-col h-full">
                 <StarRating count={t.rating} />
 
-                {/* Big quote */}
-                <p
-                  className="text-4xl font-serif leading-none mb-3"
-                  style={{ color: t.color, opacity: 0.4 }}
+                {/* Large quote mark */}
+                <div
+                  className="text-5xl font-serif leading-none mb-2"
+                  style={{ color: t.color, opacity: 0.35, lineHeight: 1 }}
                 >
                   "
-                </p>
+                </div>
 
                 <p
-                  className="text-sm leading-relaxed mb-6 flex-1"
-                  style={{ color: "var(--foreground)", lineHeight: 1.8, opacity: 0.9 }}
+                  className="text-sm leading-relaxed flex-1 mb-6"
+                  style={{ color: "#c4c4d8", lineHeight: 1.8 }}
                 >
                   {t.quote}
                 </p>
@@ -139,14 +172,19 @@ export default function TestimonialsSection() {
                 {/* Author */}
                 <footer className="flex items-center gap-3 mt-auto">
                   <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-lg"
-                    style={{ background: `${t.color}20`, border: `1px solid ${t.color}30` }}
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
+                    style={{
+                      background: `linear-gradient(135deg, ${t.color}cc, ${t.color}80)`,
+                      boxShadow: `0 0 14px ${t.color}40`,
+                    }}
                   >
-                    {t.emoji}
+                    {t.initials}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold">{t.author}</p>
-                    <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    <p className="text-sm font-semibold" style={{ color: "#e2e2f0" }}>
+                      {t.author}
+                    </p>
+                    <p className="text-xs" style={{ color: "#6666a0" }}>
                       {t.role} · {t.company}
                     </p>
                   </div>
